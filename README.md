@@ -2,11 +2,11 @@
 
 This repository contains all code used in the paper:
 
-> **"Reduced NEXI protocol for the quantification of human gray matter microstructure on the CONNECTOM 2.0 scanner"**  
+> **"Explainable AI for Accelerated Microstructure Imaging: A SHAP-Guided Protocol on the Connectome 2.0 scanner"**  
 > Quentin Uhl, Tommaso Pavan, Julianna Gerold, Kwok-Shing Chan, Yohan Jun, Shohei Fujita, Aneri Bhatt, Yixin Ma, Qiaochu Wang, Hong-Hsi Lee, Susie Y. Huang, Berkin Bilgic\*, Ileana Jelescu\*  
 > _\*Joint last authorship_  
 >  
-> [Arxiv link](https://github.com/QuentinUhl/XAI-dMRI-protocol-optimization) (to be updated)
+> [Arxiv:2509.09513](https://arxiv.org/abs/2509.09513)
 
 ---
 
