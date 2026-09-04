@@ -224,7 +224,7 @@ start = time.time()
 y_hat = reg.predict(X_test)
 end = time.time()
 # Compute the parametric RMSE
-parametric_scores_single_inference = np.sqrt(np.square(denorm_p(y_test) - denorm_p(y_hat))).mean(axis=0)
+parametric_scores_single_inference = np.sqrt(np.square(denorm_p(y_test) - denorm_p(y_hat)).mean(axis=0))
 
 print(f"RMSE on the full protocol (narrow parametric ranges):")
 print(f"tex: {parametric_scores_single_inference[0]:.4f} ms")
