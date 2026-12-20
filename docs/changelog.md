@@ -1,5 +1,10 @@
 # Changelog & Migration
 
+## v2.0.1
+
+- Fixed scalar type narrowing in `Protocol` and `resolve_sigma_samples` for full `mypy` compatibility on Python 3.11 / NumPy `< 2.5`.
+- Updated `README.md` with PyPI badges and `pip install` instructions.
+
 ## v2.0.0
 
 !!! note "Post-publication release"
