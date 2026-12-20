@@ -1,9 +1,11 @@
 # XAI-dMRI-protocol-optimization
 
+[![PyPI - Version](https://img.shields.io/pypi/v/xai-dmri-protocol-optimization.svg)](https://pypi.org/project/xai-dmri-protocol-optimization)
+[![PyPI - Downloads](https://img.shields.io/pypi/dm/xai-dmri-protocol-optimization)](https://pypi.org/project/xai-dmri-protocol-optimization)
 [![Paper](https://img.shields.io/badge/Imaging%20Neuroscience-10.1162%2FIMAG.a.1380-4b5e8a.svg)](https://doi.org/10.1162/IMAG.a.1380)
 [![OpenNeuro](https://img.shields.io/badge/OpenNeuro-ds008771-e08b26.svg)](https://doi.org/10.18112/openneuro.ds008771.v1.0.5)
 [![License](https://img.shields.io/github/license/QuentinUhl/XAI-dMRI-protocol-optimization)](https://github.com/QuentinUhl/XAI-dMRI-protocol-optimization/blob/main/LICENSE)
-[![Python](https://img.shields.io/badge/python-%E2%89%A53.11-blue.svg)](https://www.python.org/)
+[![PyPI - Python Version](https://img.shields.io/pypi/pyversions/xai-dmri-protocol-optimization.svg)](https://pypi.org/project/xai-dmri-protocol-optimization)
 [![CI](https://github.com/QuentinUhl/XAI-dMRI-protocol-optimization/actions/workflows/ci.yml/badge.svg)](https://github.com/QuentinUhl/XAI-dMRI-protocol-optimization/actions/workflows/ci.yml)
 [![Docs](https://img.shields.io/badge/docs-MkDocs%20Material-4b5e8a.svg)](https://quentinuhl.github.io/XAI-dMRI-protocol-optimization/)
 [![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
@@ -55,16 +57,16 @@ From an initial 15-shell $(b, \Delta)$ Connectome 2.0 protocol, SHAP-RFE derives
 Requires **Python ≥ 3.11**.
 
 ```console
-git clone https://github.com/QuentinUhl/XAI-dMRI-protocol-optimization.git
-cd XAI-dMRI-protocol-optimization
-uv sync --extra fast          # recommended (Numba JIT for graymatter_swissknife)
+pip install "xai-dmri-protocol-optimization[fast]"  # recommended (Numba JIT)
+pip install "xai-dmri-protocol-optimization[all]"   # Numba JIT + ipywidgets notebook slider
 ```
 
-Or with `pip`:
+Or from source with `uv`:
 
 ```console
-pip install -e ".[fast]"      # Numba JIT acceleration
-pip install -e ".[all]"       # Numba JIT + ipywidgets notebook slider
+git clone https://github.com/QuentinUhl/XAI-dMRI-protocol-optimization.git
+cd XAI-dMRI-protocol-optimization
+uv sync --extra fast
 ```
 
 ---
