@@ -2,6 +2,9 @@
 
 ## v2.0.0
 
+!!! note "Post-publication release"
+    v2.0.0 was developed **after publication** of Uhl et al. (*Imaging Neuroscience*, 2026; [10.1162/IMAG.a.1380](https://doi.org/10.1162/IMAG.a.1380)). Despite the bug fixes and refactoring below, running v2.0.0 on the Connectome 2.0 `Nexi` protocol ($N = 10^6$) reproduces the **exact same top-8 reduced protocol** for both **FIM** (15/15 identical ranks) and **XAI SHAP-RFE** (8/8 identical retained shells).
+
 ### Highlights
 
 - **Modern Python package (`xai_dmri_opt`) & CLI (`xai-dmri`)**: refactored standalone scripts into a typed, tested, installable package with `pyproject.toml` (`hatchling`, `uv`, Python $\ge 3.11$), built-in `connectome2` and `prisma` presets, CSV/JSON protocol I/O, and CLI commands (`xai-dmri presets`, `xai-dmri xai`, `xai-dmri fim`).

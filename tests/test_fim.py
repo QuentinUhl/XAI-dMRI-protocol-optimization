@@ -99,3 +99,29 @@ def test_detect_elbow_handles_edge_cases() -> None:
     assert detect_elbow(x, y) in {6, 7}
     assert detect_elbow(np.array([5, 4]), np.array([1.0, 0.5])) == 5
     assert detect_elbow(np.array([5, 4, 3]), np.array([1.0, 1.0, 1.0])) == 5
+
+
+def test_fim_reproduces_published_connectome2_top8() -> None:
+    """Post-publication regression check: v2.0.0 FIM reproduces the exact published Connectome 2.0 top-8 subset.
+
+    The v2.0.0 package was developed after publication of Uhl et al. (Imaging Neuroscience, 2026;
+    doi:10.1162/IMAG.a.1380). Even with the v1.0.0 delta/3 double-subtraction bug fixed, the
+    optimal 8-shell Connectome 2.0 NEXI subset matches the published figure exactly.
+    """
+    c2 = connectome2_protocol()
+    cfg = FIMOptimizationConfig(num_samples=2_000, seed=301, chunk_size=1_000, n_jobs=1)
+    res = optimize_protocol_fim(c2, model_name="Nexi", config=cfg)
+
+    top8 = res.top_k_protocol(8)
+    selected_pairs = {(float(b), float(d)) for b, d in zip(top8.b, top8.big_delta, strict=True)}
+    published_top8 = {
+        (2.5, 12.0),
+        (1.0, 12.0),
+        (5.0, 15.0),
+        (2.5, 27.0),
+        (1.0, 27.0),
+        (2.5, 45.0),
+        (7.35, 20.0),
+        (1.0, 45.0),
+    }
+    assert selected_pairs == published_top8

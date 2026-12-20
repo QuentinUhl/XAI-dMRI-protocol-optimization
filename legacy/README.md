@@ -13,6 +13,8 @@ git checkout v1.0.0
 
 ## Known issues fixed in `xai_dmri_opt` v2.0.0
 
+The v2.0.0 package was developed **after publication** of Uhl et al. (*Imaging Neuroscience*, 2026). Even after fixing the issues below, running v2.0.0 on the Connectome 2.0 `Nexi` protocol ($N = 10^6$) reproduces the **exact same 8-shell reduced protocols** as the published figures for both FIM (15/15 identical shell ranks) and XAI SHAP-RFE (8/8 identical retained shells).
+
 For all new analyses, use the v2.0.0 `xai_dmri_opt` package and `xai-dmri` CLI, which fix several issues present in these archived scripts:
 
 1. **FIM diffusion time bug (`fim_optimization.py`, line 149)**: `AcquisitionParameters(b, td, small_delta)` passed `td = big_delta - small_delta / 3` as `delta`, causing `AcquisitionParameters` to subtract `small_delta / 3` a second time ($t_d = \Delta - \frac{2}{3}\delta$).

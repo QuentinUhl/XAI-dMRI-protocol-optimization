@@ -27,7 +27,7 @@ This repository implements **Explainable AI (SHAP-RFE)** and **Fisher Informatio
 > - **Modular Python API (`xai_dmri_opt`) & `xai-dmri` CLI**: built-in `connectome2` and `prisma` presets, CSV/JSON custom protocol loading, automatic CPU/CUDA device detection, deterministic seeding, and clean train/val/test separation.
 > - **Fast multi-model support via `graymatter_swissknife >= 2.1.0`**: batched Numba/NumPy signal simulation (100x+ faster than v1.0.0 `joblib` loops) and O(1)-RAM chunked FIM accumulation across **`Nexi`**, finite-pulse **`Smex`**, **`NexiDot`**, **`Sandi`**, and **`Sandix`**.
 > - **Scientific bug fixes vs. v1.0.0**: fixes FIM double-subtraction of $\delta / 3$, fixes the MAE-instead-of-RMSE formula in the SHAP-RFE tracking loop, and fixes hardcoded 15-shell FIM rank offsets.
-> - **Exact paper reproducibility**: the original Uhl et al. (2026) scripts are frozen at git tag **`v1.0.0`** and archived under [`legacy/`](legacy/README.md).
+> - **Exact paper reproducibility (post-publication v2.0.0 update)**: v2.0.0 was developed after publication of Uhl et al. (2026) and reproduces the exact same Connectome 2.0 8-shell reduced protocols (15/15 identical FIM ranks and 8/8 identical XAI top-8 shells). The original publication scripts remain frozen at git tag **`v1.0.0`** and archived under [`legacy/`](legacy/README.md).
 
 > [!TIP]
 > 🔥 **Runs on a personal PC (no GPU cluster required!)**: with batched `graymatter_swissknife` Numba kernels, chunked FIM accumulation, and `device="auto"` CPU fallback, optimizing a protocol for `Nexi` or finite-pulse `Smex` now runs smoothly on a standard workstation or laptop.
