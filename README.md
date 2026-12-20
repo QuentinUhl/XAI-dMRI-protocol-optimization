@@ -1,63 +1,156 @@
 # XAI-dMRI-protocol-optimization
 
-This repository contains all code used in the paper:
+[![License](https://img.shields.io/github/license/QuentinUhl/XAI-dMRI-protocol-optimization)](https://github.com/QuentinUhl/XAI-dMRI-protocol-optimization/blob/main/LICENSE)
+[![Python](https://img.shields.io/badge/python-%E2%89%A53.11-blue.svg)](https://www.python.org/)
+[![CI](https://github.com/QuentinUhl/XAI-dMRI-protocol-optimization/actions/workflows/ci.yml/badge.svg)](https://github.com/QuentinUhl/XAI-dMRI-protocol-optimization/actions/workflows/ci.yml)
+[![Docs](https://img.shields.io/badge/docs-MkDocs%20Material-4b5e8a.svg)](https://quentinuhl.github.io/XAI-dMRI-protocol-optimization/)
+[![Ruff](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/ruff/main/assets/badge/v2.json)](https://github.com/astral-sh/ruff)
+[![Checked with mypy](https://www.mypy-lang.org/static/mypy_badge.svg)](https://mypy-lang.org/)
+[![pre-commit](https://img.shields.io/badge/pre--commit-enabled-brightgreen?logo=pre-commit)](https://github.com/pre-commit/pre-commit)
+[![uv](https://img.shields.io/endpoint?url=https://raw.githubusercontent.com/astral-sh/uv/main/assets/badge/v0.json)](https://github.com/astral-sh/uv)
 
-> **"Explainable AI for Accelerated Microstructure Imaging: A SHAP-Guided Protocol on the Connectome 2.0 scanner"**  
-> Quentin Uhl, Tommaso Pavan, Julianna Gerold, Kwok-Shing Chan, Yohan Jun, Shohei Fujita, Aneri Bhatt, Yixin Ma, Qiaochu Wang, Hong-Hsi Lee, Susie Y. Huang, Berkin Bilgic\*, Ileana Jelescu\*  
-> _\*Joint last authorship_  
->  
-> [Arxiv:2509.09513](https://arxiv.org/abs/2509.09513)
+-----
+
+This repository implements **Explainable AI (SHAP-RFE)** and **Fisher Information Matrix (FIM)** optimization for accelerating gray matter diffusion MRI microstructure protocols, accompanying the paper:
+
+> **"Explainable AI for Accelerated Microstructure Imaging: A SHAP-Guided Protocol on the Connectome 2.0 scanner"**
+> Quentin Uhl, Tommaso Pavan, Julianna Gerold, Kwok-Shing Chan, Yohan Jun, Shohei Fujita, Aneri Bhatt, Yixin Ma, Qiaochu Wang, Hong-Hsi Lee, Susie Y. Huang, Berkin Bilgic\*, Ileana Jelescu\*
+> _\*Joint last authorship_
+>
+> [arXiv:2509.09513](https://arxiv.org/abs/2509.09513)
+
+> [!IMPORTANT]
+> 🔥 **What's new in v2.0.0: Installable package, `graymatter_swissknife >= 2.1.0` fast multi-model solvers & scientific bug fixes**
+>
+> - **Modular Python API (`xai_dmri_opt`) & `xai-dmri` CLI**: built-in `connectome2` and `prisma` presets, CSV/JSON custom protocol loading, automatic CPU/CUDA device detection, deterministic seeding, and clean train/val/test separation.
+> - **Fast multi-model support via `graymatter_swissknife >= 2.1.0`**: batched Numba/NumPy signal simulation (100x+ faster than v1.0.0 `joblib` loops) and O(1)-RAM chunked FIM accumulation across **`Nexi`**, finite-pulse **`Smex`**, **`NexiDot`**, **`Sandi`**, and **`Sandix`**.
+> - **Scientific bug fixes vs. v1.0.0**: fixes FIM double-subtraction of $\delta / 3$, fixes the MAE-instead-of-RMSE formula in the SHAP-RFE tracking loop, and fixes hardcoded 15-shell FIM rank offsets.
+> - **Exact paper reproducibility**: the original `arXiv:2509.09513` scripts are frozen at git tag **`v1.0.0`** and archived under [`legacy/`](legacy/README.md).
+
+> [!TIP]
+> 🔥 **Runs on a personal PC (no GPU cluster required!)**: with batched `graymatter_swissknife` Numba kernels, chunked FIM accumulation, and `device="auto"` CPU fallback, optimizing a protocol for `Nexi` or finite-pulse `Smex` now runs smoothly on a standard workstation or laptop.
 
 ---
 
-## 📌 Overview
+## Overview
 
-This work introduces a **data-driven framework** for optimizing NEXI (Neurite Exchange Imaging) protocols using **explainable machine learning** (XAI) to reduce scan time without compromising accuracy.
+We provide two complementary strategies for pruning redundant $(b, \Delta)$ shells while preserving microstructure parameter accuracy:
 
-We propose and validate two complementary strategies:
+- **SHAP-RFE optimization (data-driven)**: trains multi-output XGBoost regressors on noisy synthetic signals (Gaussian or Rician noise) and iteratively removes the shell with the lowest mean $|\text{SHAP}|$ importance.
+- **FIM optimization (theory-driven)**: ranks shells by greedy backward elimination maximizing the determinant of the expected Fisher Information Matrix (D-optimality).
 
-- ✅ **SHAP-RFE optimization** using XGBoost regression, recursive feature elimination, and SHAP values.
-- ✅ **FIM-based optimization** using the determinant of the Fisher Information Matrix (D-optimality) for protocol reduction.
+From an initial 15-shell $(b, \Delta)$ Connectome 2.0 protocol, SHAP-RFE derives an optimal 8-shell subset that cuts scan time by nearly **50%** while retaining estimation accuracy, cortical contrast, and test-retest reliability across all NEXI parameters ($t_{\text{ex}}$, $D_i$, $D_e$, $f$).
 
-From an initial 15-feature ($b$, $\Delta$) protocol, we derived an optimal 8-feature subset. This reduced protocol cuts scan time by nearly **50%**, while retaining estimation accuracy, anatomical contrast, and test-retest reliability across all NEXI parameters ($t_{ex}$, $f$, $D_i$, $D_e$).
+| XAI / SHAP-RFE (data-driven) | FIM / D-optimality (theory-driven) |
+| :---: | :---: |
+| `xai_dmri_opt.optimize_protocol_xai` | `xai_dmri_opt.optimize_protocol_fim` |
+| ![SHAP](https://raw.githubusercontent.com/QuentinUhl/XAI-dMRI-protocol-optimization/main/docs/assets/C2_complex_xgb_optimization.png) | ![FIM](https://raw.githubusercontent.com/QuentinUhl/XAI-dMRI-protocol-optimization/main/docs/assets/C2_complex_fim_optimization.png) |
 
 ---
 
-## 📂 Repository structure
+## Installation
 
-```bash
-XAI-dMRI-protocol-optimization/
-├── fim_optimization.py          # Fisher Information Matrix-based protocol reduction
-├── xai_optimization.py         # SHAP-RFE-based protocol optimization using XGBoost
-├── C2_complex_all_sigma.npz     # Empirical distribution of noise levels (sigma)
-├── C2_complex_fim_optimization.png   # Visualization of FIM-reduced protocol
-├── C2_complex_xgb_optimization.png   # Visualization of SHAP-reduced protocol
-├── requirements.txt             # Python dependencies
-├── README.md                    # This file
-└── LICENSE                      # Apache 2.0 License
+Requires **Python ≥ 3.11**.
+
+```console
+git clone https://github.com/QuentinUhl/XAI-dMRI-protocol-optimization.git
+cd XAI-dMRI-protocol-optimization
+uv sync --extra fast          # recommended (Numba JIT for graymatter_swissknife)
 ```
 
-## 📈 Output visualizations
+Or with `pip`:
 
-Both optimization pipelines generate summary visualizations showing the retained features (acquisition points) and their ranking.
+```console
+pip install -e ".[fast]"      # Numba JIT acceleration
+pip install -e ".[all]"       # Numba JIT + ipywidgets notebook slider
+```
 
-| XAI / SHAP-RFE (data-driven)                          | FIM (theory-driven)                           |
-|--------------------------------------------------|-----------------------------------------------|
-| Produced by: `xai_optimization.py`              | Produced by: `fim_optimization.py`            |
-| ![SHAP](./C2_complex_xgb_optimization.png)       | ![FIM](./C2_complex_fim_optimization.png)      |
+---
 
-These images show the selected ($b$, $\Delta$) points (green circles) ranked by importance. The SHAP-based optimization integrates fitting performance and noise robustness, while the FIM method uses D-optimality to assess theoretical identifiability.
+## Quickstart
 
+### Python API
 
+```python
+from xai_dmri_opt import (
+    FIMOptimizationConfig,
+    XAIOptimizationConfig,
+    connectome2_protocol,
+    optimize_protocol_fim,
+    optimize_protocol_xai,
+    plot_optimization_curve,
+    plot_protocol_ranking,
+)
+
+protocol = connectome2_protocol()  # or prisma_protocol() / Protocol.from_csv(...)
+
+# Data-driven SHAP-RFE (supports Nexi, Smex, NexiDot, Sandi, Sandix)
+xai_res = optimize_protocol_xai(
+    protocol,
+    model_name="Smex",
+    config=XAIOptimizationConfig(num_samples=100_000, noise_model="gaussian", seed=12),
+)
+reduced_xai = xai_res.top_k_protocol(8)
+plot_protocol_ranking(xai_res, n_keep=8, save_path="results/c2_smex_xai.png")
+plot_optimization_curve(xai_res, save_path="results/c2_smex_xai_rmse.png")
+
+# Theory-driven FIM D-optimality
+fim_res = optimize_protocol_fim(
+    protocol,
+    model_name="Smex",
+    config=FIMOptimizationConfig(num_samples=100_000, seed=301),
+)
+reduced_fim = fim_res.top_k_protocol(8)
+```
+
+### Command-Line Interface (`xai-dmri`)
+
+```console
+# Inspect built-in scanner presets (connectome2, prisma)
+xai-dmri presets
+
+# Run SHAP-RFE optimization on Connectome 2.0 with finite-pulse SMEX
+xai-dmri xai --preset connectome2 --model Smex --num-samples 100000 --n-keep 8 --output-dir results/xai
+
+# Run FIM D-optimality optimization on Siemens 3T Prisma
+xai-dmri fim --preset prisma --model Nexi --num-samples 100000 --n-keep 8 --output-dir results/fim
+```
+
+Full documentation and API reference: **[quentinuhl.github.io/XAI-dMRI-protocol-optimization](https://quentinuhl.github.io/XAI-dMRI-protocol-optimization/)**.
+
+---
+
+## Repository structure
+
+```text
+XAI-dMRI-protocol-optimization/
+├── src/xai_dmri_opt/
+│   ├── protocols.py              # Protocol dataclass, Connectome 2.0 & Prisma presets, CSV/JSON I/O
+│   ├── simulation.py             # Batched graymatter_swissknife simulation, Gaussian/Rician noise, sigma loader
+│   ├── xai.py                    # XGBoost + SHAP-RFE optimization pipeline
+│   ├── fim.py                    # Chunked O(1)-RAM FIM D-optimality optimization & elbow detection
+│   ├── plotting.py               # Publication-ready (b, Delta) bubble plots, curves & optional notebook slider
+│   ├── cli.py                    # `xai-dmri` command-line interface
+│   └── data/
+│       └── C2_complex_all_sigma.npz  # Empirical Connectome 2.0 noise-level distribution
+├── tests/                        # Unit, regression, E2E & CLI pytest suite
+├── docs/                         # MkDocs Material documentation site
+├── legacy/                       # Archived v1.0.0 scripts from arXiv:2509.09513
+├── pyproject.toml                # Hatchling/uv package configuration, Ruff & mypy settings
+└── LICENSE                       # Apache-2.0 License
+```
+
+---
 
 ## Citation
 
-If you use this package in your research, please consider citing the following papers:
+If you use this package in your research, please cite:
 
-### Arxiv link to be released soon
+### Explainable AI protocol optimization (this repository)
+Quentin Uhl, Tommaso Pavan, Julianna Gerold, Kwok-Shing Chan, Yohan Jun, Shohei Fujita, Aneri Bhatt, Yixin Ma, Qiaochu Wang, Hong-Hsi Lee, Susie Y. Huang, Berkin Bilgic\*, Ileana Jelescu\*, [Explainable AI for Accelerated Microstructure Imaging: A SHAP-Guided Protocol on the Connectome 2.0 scanner](https://arxiv.org/abs/2509.09513), arXiv:2509.09513, 2025.
 
-### Development of the graymatter_swissknife used in this package
-Quentin Uhl, Tommaso Pavan, Thorsten Feiweier, Gian Franco Piredda and Ileana Jelescu, [Human gray matter microstructure mapped using neurite exchange imaging (NEXI) on a clinical scanner](https://direct.mit.edu/imag/article/doi/10.1162/IMAG.a.32/130941/Human-gray-matter-microstructure-mapped-using), Imaging Neuroscience, 2025
+### Microstructure modeling backbone (`graymatter_swissknife`)
+Quentin Uhl, Tommaso Pavan, Thorsten Feiweier, Gian Franco Piredda, and Ileana Jelescu, [Human gray matter microstructure mapped using neurite exchange imaging (NEXI) on a clinical scanner](https://direct.mit.edu/imag/article/doi/10.1162/IMAG.a.32/130941/Human-gray-matter-microstructure-mapped-using), Imaging Neuroscience, 2025.
 
 ## License
 
