@@ -136,7 +136,7 @@ def resolve_sigma_samples(
     if sigma is None or isinstance(sigma, (str, Path)):
         pool = load_empirical_sigma(sigma, percentile_clip=percentile_clip)
         return np.asarray(rng.choice(pool, size=num_samples, replace=True), dtype=np.float64)
-    if np.isscalar(sigma):
+    if isinstance(sigma, (int, float, np.floating, np.integer)):
         val = float(sigma)
         if val < 0:
             raise ValueError(f"Scalar `sigma` must be non-negative, got {val}.")

@@ -58,20 +58,28 @@ class Protocol:
             raise ValueError("All `nb_directions` counts must be strictly positive.")
 
         sd: float | np.ndarray
-        if np.isscalar(self.small_delta) or np.ndim(self.small_delta) == 0:
+        if isinstance(self.small_delta, (int, float, np.floating, np.integer)):
             sd = float(self.small_delta)
             if sd <= 0:
                 raise ValueError(f"`small_delta` must be strictly positive, got {sd}.")
             if np.any(delta_arr < sd):
                 raise ValueError("All `big_delta` values must satisfy big_delta >= small_delta.")
         else:
-            sd = np.asarray(self.small_delta, dtype=np.float64)
-            if sd.shape != b_arr.shape:
-                raise ValueError(f"`small_delta` shape {sd.shape} must match `b` shape {b_arr.shape}.")
-            if np.any(sd <= 0):
-                raise ValueError("All `small_delta` values must be strictly positive.")
-            if np.any(delta_arr < sd):
-                raise ValueError("All `big_delta` values must satisfy big_delta >= small_delta.")
+            sd_arr = np.asarray(self.small_delta, dtype=np.float64)
+            if sd_arr.ndim == 0:
+                sd = float(sd_arr.item())
+                if sd <= 0:
+                    raise ValueError(f"`small_delta` must be strictly positive, got {sd}.")
+                if np.any(delta_arr < sd):
+                    raise ValueError("All `big_delta` values must satisfy big_delta >= small_delta.")
+            else:
+                if sd_arr.shape != b_arr.shape:
+                    raise ValueError(f"`small_delta` shape {sd_arr.shape} must match `b` shape {b_arr.shape}.")
+                if np.any(sd_arr <= 0):
+                    raise ValueError("All `small_delta` values must be strictly positive.")
+                if np.any(delta_arr < sd_arr):
+                    raise ValueError("All `big_delta` values must satisfy big_delta >= small_delta.")
+                sd = sd_arr
 
         object.__setattr__(self, "b", b_arr)
         object.__setattr__(self, "big_delta", delta_arr)
@@ -96,8 +104,8 @@ class Protocol:
     @property
     def small_delta_array(self) -> np.ndarray:
         """Gradient pulse duration as a 1D array of shape ``(n_shells,)``."""
-        if np.isscalar(self.small_delta):
-            return np.full(self.n_shells, float(self.small_delta), dtype=np.float64)
+        if isinstance(self.small_delta, float):
+            return np.full(self.n_shells, self.small_delta, dtype=np.float64)
         return np.asarray(self.small_delta, dtype=np.float64)
 
     def to_acquisition_parameters(self) -> AcquisitionParameters:
@@ -118,7 +126,7 @@ class Protocol:
             raise ValueError("Cannot build an empty protocol subset.")
         sd: float | np.ndarray = (
             self.small_delta
-            if np.isscalar(self.small_delta)
+            if isinstance(self.small_delta, float)
             else np.asarray(self.small_delta, dtype=np.float64)[bool_mask]
         )
         return Protocol(
@@ -139,8 +147,8 @@ class Protocol:
     def to_dict(self) -> dict[str, Any]:
         """Serialize the protocol to a JSON-compatible dictionary."""
         sd_val: float | list[float] = (
-            float(self.small_delta)
-            if np.isscalar(self.small_delta)
+            self.small_delta
+            if isinstance(self.small_delta, float)
             else [float(x) for x in np.asarray(self.small_delta)]
         )
         return {
