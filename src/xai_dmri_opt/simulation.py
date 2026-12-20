@@ -18,7 +18,7 @@ from .protocols import Protocol
 
 NoiseModel = Literal["gaussian", "rician", "none"]
 
-# Narrow cortical gray-matter parameter priors used in Uhl et al. (arXiv:2509.09513)
+# Narrow cortical gray-matter parameter priors used in Uhl et al. (Imaging Neuroscience, 2026)
 PAPER_PARAMETER_LIMITS: dict[str, np.ndarray] = {
     "Nexi": np.array([[1.0, 70.0], [1.7, 3.5], [0.5, 1.5], [0.15, 0.8]], dtype=np.float64),
     "Smex": np.array([[1.0, 70.0], [1.7, 3.5], [0.5, 1.5], [0.15, 0.8]], dtype=np.float64),
@@ -65,7 +65,7 @@ def get_default_parameter_limits(model_name: str, *, paper_narrow: bool = True) 
         (e.g. ``"Nexi"``, ``"Smex"``, ``"NexiDot"``, ``"Sandi"``, ``"Sandix"``).
     paper_narrow : bool, default=True
         If ``True``, return the physiologically focused gray-matter priors from
-        Uhl et al. (arXiv:2509.09513) when available; otherwise return the model's
+        Uhl et al. (Imaging Neuroscience, 2026) when available; otherwise return the model's
         ``classic_limits`` from ``graymatter_swissknife``.
     """
     model = find_model(model_name)

@@ -1,5 +1,7 @@
 # XAI-dMRI-protocol-optimization
 
+[![Paper](https://img.shields.io/badge/Imaging%20Neuroscience-10.1162%2FIMAG.a.1380-4b5e8a.svg)](https://doi.org/10.1162/IMAG.a.1380)
+[![OpenNeuro](https://img.shields.io/badge/OpenNeuro-ds008771-e08b26.svg)](https://doi.org/10.18112/openneuro.ds008771.v1.0.5)
 [![License](https://img.shields.io/github/license/QuentinUhl/XAI-dMRI-protocol-optimization)](https://github.com/QuentinUhl/XAI-dMRI-protocol-optimization/blob/main/LICENSE)
 [![Python](https://img.shields.io/badge/python-%E2%89%A53.11-blue.svg)](https://www.python.org/)
 [![CI](https://github.com/QuentinUhl/XAI-dMRI-protocol-optimization/actions/workflows/ci.yml/badge.svg)](https://github.com/QuentinUhl/XAI-dMRI-protocol-optimization/actions/workflows/ci.yml)
@@ -13,11 +15,11 @@
 
 This repository implements **Explainable AI (SHAP-RFE)** and **Fisher Information Matrix (FIM)** optimization for accelerating gray matter diffusion MRI microstructure protocols, accompanying the paper:
 
-> **"Explainable AI for Accelerated Microstructure Imaging: A SHAP-Guided Protocol on the Connectome 2.0 scanner"**
+> **"Reduced NEXI protocol for the quantification of human gray matter microstructure on the Connectome 2.0 scanner"**
 > Quentin Uhl, Tommaso Pavan, Julianna Gerold, Kwok-Shing Chan, Yohan Jun, Shohei Fujita, Aneri Bhatt, Yixin Ma, Qiaochu Wang, Hong-Hsi Lee, Susie Y. Huang, Berkin Bilgic\*, Ileana Jelescu\*
 > _\*Joint last authorship_
 >
-> [arXiv:2509.09513](https://arxiv.org/abs/2509.09513)
+> *Imaging Neuroscience* (2026) | DOI: [10.1162/IMAG.a.1380](https://doi.org/10.1162/IMAG.a.1380) | Preprint: [arXiv:2509.09513](https://arxiv.org/abs/2509.09513) | Dataset: [OpenNeuro ds008771](https://doi.org/10.18112/openneuro.ds008771.v1.0.5)
 
 > [!IMPORTANT]
 > 🔥 **What's new in v2.0.0: Installable package, `graymatter_swissknife >= 2.1.0` fast multi-model solvers & scientific bug fixes**
@@ -25,7 +27,7 @@ This repository implements **Explainable AI (SHAP-RFE)** and **Fisher Informatio
 > - **Modular Python API (`xai_dmri_opt`) & `xai-dmri` CLI**: built-in `connectome2` and `prisma` presets, CSV/JSON custom protocol loading, automatic CPU/CUDA device detection, deterministic seeding, and clean train/val/test separation.
 > - **Fast multi-model support via `graymatter_swissknife >= 2.1.0`**: batched Numba/NumPy signal simulation (100x+ faster than v1.0.0 `joblib` loops) and O(1)-RAM chunked FIM accumulation across **`Nexi`**, finite-pulse **`Smex`**, **`NexiDot`**, **`Sandi`**, and **`Sandix`**.
 > - **Scientific bug fixes vs. v1.0.0**: fixes FIM double-subtraction of $\delta / 3$, fixes the MAE-instead-of-RMSE formula in the SHAP-RFE tracking loop, and fixes hardcoded 15-shell FIM rank offsets.
-> - **Exact paper reproducibility**: the original `arXiv:2509.09513` scripts are frozen at git tag **`v1.0.0`** and archived under [`legacy/`](legacy/README.md).
+> - **Exact paper reproducibility**: the original Uhl et al. (2026) scripts are frozen at git tag **`v1.0.0`** and archived under [`legacy/`](legacy/README.md).
 
 > [!TIP]
 > 🔥 **Runs on a personal PC (no GPU cluster required!)**: with batched `graymatter_swissknife` Numba kernels, chunked FIM accumulation, and `device="auto"` CPU fallback, optimizing a protocol for `Nexi` or finite-pulse `Smex` now runs smoothly on a standard workstation or laptop.
@@ -135,7 +137,7 @@ XAI-dMRI-protocol-optimization/
 │       └── C2_complex_all_sigma.npz  # Empirical Connectome 2.0 noise-level distribution
 ├── tests/                        # Unit, regression, E2E & CLI pytest suite
 ├── docs/                         # MkDocs Material documentation site
-├── legacy/                       # Archived v1.0.0 scripts from arXiv:2509.09513
+├── legacy/                       # Archived v1.0.0 scripts from Uhl et al. (Imaging Neuroscience, 2026)
 ├── pyproject.toml                # Hatchling/uv package configuration, Ruff & mypy settings
 └── LICENSE                       # Apache-2.0 License
 ```
@@ -147,7 +149,10 @@ XAI-dMRI-protocol-optimization/
 If you use this package in your research, please cite:
 
 ### Explainable AI protocol optimization (this repository)
-Quentin Uhl, Tommaso Pavan, Julianna Gerold, Kwok-Shing Chan, Yohan Jun, Shohei Fujita, Aneri Bhatt, Yixin Ma, Qiaochu Wang, Hong-Hsi Lee, Susie Y. Huang, Berkin Bilgic\*, Ileana Jelescu\*, [Explainable AI for Accelerated Microstructure Imaging: A SHAP-Guided Protocol on the Connectome 2.0 scanner](https://arxiv.org/abs/2509.09513), arXiv:2509.09513, 2025.
+Quentin Uhl, Tommaso Pavan, Julianna Gerold, Kwok-Shing Chan, Yohan Jun, Shohei Fujita, Aneri Bhatt, Yixin Ma, Qiaochu Wang, Hong-Hsi Lee, Susie Y. Huang, Berkin Bilgic\*, and Ileana Jelescu\*, [Reduced NEXI protocol for the quantification of human gray matter microstructure on the Connectome 2.0 scanner](https://doi.org/10.1162/IMAG.a.1380), *Imaging Neuroscience*, 2026 (preprint: [arXiv:2509.09513](https://arxiv.org/abs/2509.09513)).
+
+### Associated Connectome 2.0 dataset (OpenNeuro `ds008771`)
+Quentin Uhl, Tommaso Pavan, Julianna Gerold, Kwok-Shing Chan, Yohan Jun, Shohei Fujita, Aneri Bhatt, Yixin Ma, Qiaochu Wang, Hong-Hsi Lee, Susie Y. Huang, Berkin Bilgic, and Ileana Jelescu, [Reduced NEXI protocol for the quantification of human gray matter microstructure on the Connectome 2.0 scanner](https://openneuro.org/datasets/ds008771), OpenNeuro Dataset `ds008771` (v1.0.5), 2026, DOI: [10.18112/openneuro.ds008771.v1.0.5](https://doi.org/10.18112/openneuro.ds008771.v1.0.5).
 
 ### Microstructure modeling backbone (`graymatter_swissknife`)
 Quentin Uhl, Tommaso Pavan, Thorsten Feiweier, Gian Franco Piredda, and Ileana Jelescu, [Human gray matter microstructure mapped using neurite exchange imaging (NEXI) on a clinical scanner](https://direct.mit.edu/imag/article/doi/10.1162/IMAG.a.32/130941/Human-gray-matter-microstructure-mapped-using), Imaging Neuroscience, 2025.

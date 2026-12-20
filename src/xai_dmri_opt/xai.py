@@ -33,7 +33,7 @@ class XAIOptimizationConfig:
     ----------
     num_samples : int, default=100_000
         Total number of synthetic training/validation/test samples.
-        Use ``1_000_000`` to match Uhl et al. (arXiv:2509.09513).
+        Use ``1_000_000`` to match Uhl et al. (Imaging Neuroscience, 2026).
     noise_model : {"gaussian", "rician", "none"}, default="gaussian"
         Noise model applied to simulated signals.
     seed : int, default=12

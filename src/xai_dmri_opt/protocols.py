@@ -229,7 +229,7 @@ class Protocol:
 
 
 def connectome2_protocol() -> Protocol:
-    """Return the 15-shell Connectome 2.0 protocol from Uhl et al. (arXiv:2509.09513)."""
+    """Return the 15-shell Connectome 2.0 protocol from Uhl et al. (Imaging Neuroscience, 2026)."""
     return Protocol(
         name="Connectome 2.0",
         b=np.array([1.0, 2.5, 5.0, 7.35, 1.0, 2.5, 5.0, 7.5, 10.0, 1.0, 2.5, 5.0, 7.5, 10.0, 12.5]),

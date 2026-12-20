@@ -2,8 +2,8 @@
 
 This directory preserves the original standalone scripts from:
 
-> **Explainable AI for Accelerated Microstructure Imaging: A SHAP-Guided Protocol on the Connectome 2.0 scanner**
-> Quentin Uhl et al., [arXiv:2509.09513](https://arxiv.org/abs/2509.09513)
+> **Reduced NEXI protocol for the quantification of human gray matter microstructure on the Connectome 2.0 scanner**
+> Quentin Uhl et al., *Imaging Neuroscience* (2026), DOI: [10.1162/IMAG.a.1380](https://doi.org/10.1162/IMAG.a.1380) (preprint: [arXiv:2509.09513](https://arxiv.org/abs/2509.09513)) | Dataset: [OpenNeuro ds008771](https://doi.org/10.18112/openneuro.ds008771.v1.0.5)
 
 To reproduce the exact repository state at the time of the paper (including file layout at the repository root), check out git tag `v1.0.0`:
 

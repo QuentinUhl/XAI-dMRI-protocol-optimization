@@ -26,7 +26,7 @@ class FIMOptimizationConfig:
     ----------
     num_samples : int, default=100_000
         Number of Monte Carlo parameter/noise draws used to estimate the expected FIM.
-        Use ``1_000_000`` to match the sample count in Uhl et al. (arXiv:2509.09513).
+        Use ``1_000_000`` to match the sample count in Uhl et al. (Imaging Neuroscience, 2026).
     seed : int, default=301
         Random seed for reproducible parameter and noise sampling.
     chunk_size : int, default=10_000

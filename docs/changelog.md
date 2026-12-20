@@ -26,6 +26,6 @@
 
 Exact codebase accompanying:
 
-> Quentin Uhl et al., **Explainable AI for Accelerated Microstructure Imaging: A SHAP-Guided Protocol on the Connectome 2.0 scanner**, [arXiv:2509.09513](https://arxiv.org/abs/2509.09513).
+> Quentin Uhl et al., **Reduced NEXI protocol for the quantification of human gray matter microstructure on the Connectome 2.0 scanner**, *Imaging Neuroscience* (2026), DOI: [10.1162/IMAG.a.1380](https://doi.org/10.1162/IMAG.a.1380) | Dataset: [OpenNeuro ds008771](https://doi.org/10.18112/openneuro.ds008771.v1.0.5).
 
 Frozen at git tag **`v1.0.0`** and archived in `legacy/`.

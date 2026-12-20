@@ -15,7 +15,7 @@ Built on [`graymatter_swissknife >= 2.1.0`](https://quentinuhl.github.io/graymat
     - **Installable Python package & `xai-dmri` CLI**: modular `xai_dmri_opt` API with JSON/CSV protocol import, built-in `connectome2` and `prisma` presets, and headless PNG/JSON exports.
     - **Powered by `graymatter_swissknife >= 2.1.0`**: batched Numba/NumPy signal simulation (100x+ faster than v1.0.0 `joblib` loops), O(1)-RAM chunked FIM accumulation, and support for `Nexi`, `Smex`, `NexiDot`, `Sandi`, and `Sandix`.
     - **Critical scientific bug fixes**: fixes the v1.0.0 FIM double-subtraction of $\delta/3$, fixes the MAE-instead-of-RMSE formula inside the SHAP-RFE loop, fixes hardcoded 15-shell FIM rank offsets, adds automatic CPU/CUDA device detection, and separates validation (SHAP ranking) from held-out test evaluation.
-    - **Paper reproducibility preserved**: the exact code used in Uhl et al. ([arXiv:2509.09513](https://arxiv.org/abs/2509.09513)) is preserved at git tag **`v1.0.0`** and in `legacy/`.
+    - **Paper reproducibility preserved**: the exact code used in Uhl et al. (*Imaging Neuroscience*, 2026; [10.1162/IMAG.a.1380](https://doi.org/10.1162/IMAG.a.1380)) is preserved at git tag **`v1.0.0`** and in `legacy/`.
 
 ## Connectome 2.0 Protocol Reduction (15 to 8 shells)
 
@@ -103,9 +103,13 @@ Requires **Python ≥ 3.11**.
 
 If you use this package in your research, please cite:
 
-> Quentin Uhl, Tommaso Pavan, Julianna Gerold, Kwok-Shing Chan, Yohan Jun, Shohei Fujita, Aneri Bhatt, Yixin Ma, Qiaochu Wang, Hong-Hsi Lee, Susie Y. Huang, Berkin Bilgic\*, Ileana Jelescu\*,
-> **Explainable AI for Accelerated Microstructure Imaging: A SHAP-Guided Protocol on the Connectome 2.0 scanner**,
-> [arXiv:2509.09513](https://arxiv.org/abs/2509.09513) (2025).
+> Quentin Uhl, Tommaso Pavan, Julianna Gerold, Kwok-Shing Chan, Yohan Jun, Shohei Fujita, Aneri Bhatt, Yixin Ma, Qiaochu Wang, Hong-Hsi Lee, Susie Y. Huang, Berkin Bilgic\*, and Ileana Jelescu\*,
+> **Reduced NEXI protocol for the quantification of human gray matter microstructure on the Connectome 2.0 scanner**,
+> *Imaging Neuroscience* (2026), DOI: [10.1162/IMAG.a.1380](https://doi.org/10.1162/IMAG.a.1380) (preprint: [arXiv:2509.09513](https://arxiv.org/abs/2509.09513)).
+
+> Quentin Uhl, Tommaso Pavan, Julianna Gerold, Kwok-Shing Chan, Yohan Jun, Shohei Fujita, Aneri Bhatt, Yixin Ma, Qiaochu Wang, Hong-Hsi Lee, Susie Y. Huang, Berkin Bilgic, and Ileana Jelescu,
+> **Reduced NEXI protocol for the quantification of human gray matter microstructure on the Connectome 2.0 scanner** (OpenNeuro Dataset `ds008771`),
+> OpenNeuro (2026), DOI: [10.18112/openneuro.ds008771.v1.0.5](https://doi.org/10.18112/openneuro.ds008771.v1.0.5).
 
 > Quentin Uhl, Tommaso Pavan, Thorsten Feiweier, Gian Franco Piredda, and Ileana Jelescu,
 > **Human gray matter microstructure mapped using neurite exchange imaging (NEXI) on a clinical scanner**,
