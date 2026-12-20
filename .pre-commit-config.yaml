@@ -1,0 +1,30 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: check-yaml
+      - id: check-toml
+      - id: check-merge-conflict
+      - id: check-added-large-files
+        args: ["--maxkb=4000"]
+      - id: end-of-file-fixer
+        exclude: ^(legacy/|src/xai_dmri_opt/data/)
+      - id: trailing-whitespace
+        exclude: ^(legacy/|src/xai_dmri_opt/data/)
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.17.8
+    hooks:
+      - id: ruff-check
+        args: ["--fix"]
+        exclude: ^legacy/
+      - id: ruff-format
+        types_or: [python, pyi]
+        exclude: ^legacy/
+
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v2.5.0
+    hooks:
+      - id: mypy
+        args: ["--config-file=pyproject.toml"]
+        exclude: ^legacy/
