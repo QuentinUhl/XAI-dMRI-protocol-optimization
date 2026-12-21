@@ -28,6 +28,7 @@ jobs:
 
   pypi-publish:
     needs: build
+    if: github.repository == 'QuentinUhl/XAI-dMRI-protocol-optimization'
     runs-on: ubuntu-latest
     environment:
       name: pypi
